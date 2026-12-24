@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="baby.png" width="280" alt="Baby Jesus in a manger">
+<img src="mary_joseph_emoji.png" width="320" alt="Mary, Joseph and baby Jesus in a manger">
 
 # x-like-jesus
 
-Replaces the reindeer in X's 2026 holiday like animation with baby Jesus in a manger.
+Replaces the reindeer in X's 2026 holiday like animation with the Holy Family, or anything you like.
 
 [**Install**](https://raw.githubusercontent.com/AxDSan/x-like-jesus/main/x-like-jesus.user.js)
 
@@ -16,14 +16,24 @@ Replaces the reindeer in X's 2026 holiday like animation with baby Jesus in a ma
 2. Open the [userscript](https://raw.githubusercontent.com/AxDSan/x-like-jesus/main/x-like-jesus.user.js) and confirm.
 3. Hard-reload x.com and like a post.
 
+## Customize
+
+Open **Customize like emoji** from the Violentmonkey menu on x.com, or press `Alt+Shift+E`.
+
+- Pick Holy Family (default), Baby Jesus, your own, or X's original reindeer.
+- Use your own image (transparent PNG or WebP works best; animated images become still) or type an emoji.
+- Set the size and turn the shake on or off.
+
+Changes apply to your next like and are saved in the browser for x.com.
+
 ## How it works
 
 X plays the like button with [Lottie](https://github.com/airbnb/lottie-web), loading
 `HolidaysCustomLikeAnimation2026_*.json` from `abs.twimg.com`. The script intercepts that
 request (XHR and `fetch`) and serves an embedded copy in which:
 
-- the reindeer layers are replaced by the manger image, about 1.7x larger;
-- the baby wiggles while on screen;
+- the reindeer layers are replaced by the chosen image, about 1.7x larger by default;
+- the image wiggles while on screen;
 - X's bursts, bounce and final heart are unchanged.
 
 Nothing is sent anywhere and no external assets are loaded by the script.
@@ -37,8 +47,8 @@ python3 build.py
 ```
 
 This downloads X's original animation (first run only) and regenerates
-`x-like-jesus.user.js`. Tweak `SIZE` and `ANGLES` in `build.py` to change the size and shake.
-The crop rectangle there is specific to `baby.png`; adjust it if you swap the image.
+`x-like-jesus.user.js` from `template.js`. Edit the script logic in `template.js` and the built-in
+images in `PRESETS` in `build.py`; transparent padding is trimmed automatically.
 Bump `@version` so installed copies pick up the update.
 
 ## Limitations

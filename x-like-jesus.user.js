@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         X holiday like: baby Jesus
 // @namespace    aj.local
-// @version      2.0
+// @version      2.1
 // @downloadURL  https://raw.githubusercontent.com/AxDSan/x-like-jesus/main/x-like-jesus.user.js
 // @updateURL    https://raw.githubusercontent.com/AxDSan/x-like-jesus/main/x-like-jesus.user.js
 // @description  Customize the emoji in X's holiday like animation
@@ -46,6 +46,22 @@
         s: { a: 0, k: [side / 1.92, side / 1.92, 100] },
       },
     }];
+
+    // grow the sparks and rings by the same factor as the image (82 was the reindeer's size)
+    // and have them follow it, ending on the final heart at [66, 66]
+    const path = structuredClone(anim.layers.find((l) => l.ind === 16).ks.p);
+    path.k.at(-1).s = [66, 66];
+    // back to X's size at the end, or leftover dots poke out from behind the heart
+    const big = [side / 0.82, side / 0.82, 100];
+    const grow = { a: 1, k: [{ t: 49, s: big, ...ease }, { t: 52, s: [100, 100, 100] }] };
+    for (const layer of anim.layers) {
+      if (layer.ty !== 4 || layer.ind === 7) continue; // 7 is the heart X's button takes over from
+      Object.assign(layer.ks, {
+        p: path,
+        a: { a: 0, k: [66, 66, 0] },
+        s: grow,
+      });
+    }
     anim.assets.push({ id: 'emoji', w: 192, h: 192, u: '', e: 1, p: src });
     return anim;
   }
